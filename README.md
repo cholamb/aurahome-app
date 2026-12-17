@@ -19,10 +19,34 @@ A free alternative launcher for **XREAL Aura** (Android XR). The home gesture or
 - Transparent background, portrait or landscape launcher, English and Korean.
 
 ## Install
-1. Turn on *Developer options → Wireless debugging* (or USB debugging) on the puck and connect with adb.
-2. `adb install -r AuraHome-0.3.2.apk`
-3. Open **AuraHome** from Google's launcher, tap *Turn on access*, read the notice and tap *Agree and open settings*.
-4. In Accessibility settings, turn on **AuraHome**. If the switch is grayed out or says "Restricted setting", open *App info → ⋮ → Allow restricted settings*, then try again.
+**1. Install the app.** On the Aura, download the APK in the browser and open it. Or use a PC: `adb install -r AuraHome-0.3.2.apk`.
+
+**2. Turn on the home gesture (once, no PC needed).** The Aura's Settings app does not list accessibility services from apps you installed yourself, so there is no switch for AuraHome there. I missed this because I had turned mine on over adb while developing. Use Shizuku instead:
+
+1. Install **[Shizuku](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)** and **[aShell](https://play.google.com/store/apps/details?id=in.sunilpaulmathew.ashell)** from Google Play.
+2. Open Shizuku and start it via wireless debugging. The first time, you pair it once from *Developer options → Wireless debugging* ([Shizuku guide](https://shizuku.rikka.app/guide/setup/)).
+3. Open aShell, tap *Request Permission*, choose *Allow all the time*, then *Start*.
+4. Paste this line into the command box and run it:
+
+```
+appops set dev.aurahome ACCESS_RESTRICTED_SETTINGS allow; S=$(settings get secure enabled_accessibility_services); [ "$S" = null ] && S=; settings put secure enabled_accessibility_services "${S:+$S:}dev.aurahome/dev.aurahome.HomeService"
+```
+
+It turns on right away, stays on after a restart and keeps any other accessibility app you use. You don't need Shizuku running after that. You can ignore the *Agree and open settings* step inside the app for now; a later version will fix that guide.
+
+I checked the command on an emulator. I have not started Shizuku on an Aura myself, so please [tell me](https://github.com/cholamb/aurahome-app/issues) if you get stuck.
+
+<details><summary>With a PC and adb instead</summary>
+
+```
+adb shell appops set dev.aurahome ACCESS_RESTRICTED_SETTINGS allow
+adb shell settings put secure enabled_accessibility_services dev.aurahome/dev.aurahome.HomeService
+```
+
+The second command replaces the whole list, so it turns off other accessibility apps such as Aura Window Manager.
+</details>
+
+**Without step 2** you can still open AuraHome like any other app, arrange your apps and pick a window size by long-pressing an app. The home gesture, the puck tap, *Save current window size* and the system buttons need step 2.
 
 To go back, turn off *Open with home gesture or puck tap* in the launcher settings, or uninstall the app.
 
@@ -47,6 +71,20 @@ XREAL Aura 용 무료 런처입니다. 홈 제스처를 하거나 퍽을 톡 치
 - **배열 바꾸기.** 한 페이지 배열, 하단 줄(5개), 앱 보관함 검색·정렬.
 - **위쪽 단추.** 최근 앱, 알림, 창 정리, 빠른 설정.
 
-설치: `adb install -r AuraHome-0.3.2.apk` → 구글 런처에서 「Aura 홈」 실행 → 「권한 켜러 가기」 → 안내를 읽고 「동의하고 설정 열기」 → 접근성에서 「Aura 홈」 켜기. 스위치가 회색이면 앱 정보 → ⋮ → 「제한된 설정 허용」을 누른 뒤 다시 켜세요.
+**설치**
+1. 아우라 브라우저에서 APK 를 받아 열거나, PC 에서 `adb install -r AuraHome-0.3.2.apk` 로 설치합니다.
+2. **홈 제스처 켜기(처음 한 번만, PC 없이).** 아우라의 설정 앱은 따로 설치한 접근성 앱을 목록에 보여 주지 않아 설정 화면에서는 켤 수 없습니다(저는 개발하면서 adb 로 강제로 켜 두어 몰랐습니다). Shizuku 로 켜세요.
+   1. 플레이 스토어에서 **Shizuku** 와 **aShell** 을 설치합니다.
+   2. Shizuku 를 열어 무선 디버깅으로 시작합니다. 처음에는 개발자 옵션의 무선 디버깅에서 페어링을 한 번 합니다.
+   3. aShell 에서 *Request Permission* → 항상 허용 → *Start* 를 누릅니다.
+   4. 명령 칸에 아래 한 줄을 붙여 넣고 실행합니다.
+
+```
+appops set dev.aurahome ACCESS_RESTRICTED_SETTINGS allow; S=$(settings get secure enabled_accessibility_services); [ "$S" = null ] && S=; settings put secure enabled_accessibility_services "${S:+$S:}dev.aurahome/dev.aurahome.HomeService"
+```
+
+바로 켜지고 재부팅해도 유지되며, 이미 켜 둔 다른 접근성 앱도 그대로입니다. 그 뒤로는 Shizuku 를 켜 두지 않아도 됩니다. 명령은 에뮬레이터에서 확인했고, 아우라에서 Shizuku 를 시작하는 부분은 직접 해 보지 못했습니다. 앱 안의 「동의하고 설정 열기」 안내는 아우라에서는 맞지 않습니다(다음 버전에서 고칩니다).
+
+2번을 하지 않아도 앱 열기, 배열 바꾸기, 길게 눌러 창 크기 고르기는 됩니다.
 
 알아 두실 것: 구글 런처가 먼저 열리는 것 자체는 막을 수 없어 잠깐 비칠 수 있습니다. 아우라데스크처럼 공간 전체를 쓰는 앱은 런처가 열린 동안 잠시 멈췄다가 닫으면 돌아옵니다. XREAL Aura 한 대에서만 시험했습니다. 인터넷 권한이 없어 어떤 정보도 밖으로 나가지 않습니다.
