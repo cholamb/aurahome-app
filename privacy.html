@@ -12,6 +12,7 @@
 <li>open recent apps, notifications, quick settings and window tidy when you press those buttons in AuraHome;</li>
 <li>remember the window sizes you change by hand, if you turn that option on.</li></ul>
 <p>For this it reads the <b>title, app name and size of open windows</b> on the device. It does not store window titles, on-screen text, what you type or passwords. You can refuse, or turn the service off at any time in Android's accessibility settings. The launcher still opens apps without it.</p>
+<p>On devices whose Settings app does not list AuraHome, such as the XREAL Aura, it is turned on through Shizuku after you tap <i>Agree and turn on</i>. This also grants permission to write secure settings (WRITE_SECURE_SETTINGS), which AuraHome uses only to switch its own accessibility access on or off. You can turn it off at any time with <i>Turn off access</i> in the app.</p>
 <h2>What stays on your device</h2>
 <p>Your layout, dock, settings, how often you open apps from AuraHome (used for "most used" sorting) and saved window sizes are kept in the app's private storage and are excluded from cloud backup. They are deleted when you uninstall the app or use <i>Reset</i>.</p>
 <p>AuraHome lists the installed apps that have a launcher icon so it can show them to you. This list is not sent anywhere.</p>
@@ -24,6 +25,7 @@
 <h2>접근성 서비스(AccessibilityService API)</h2><p>사용자가 동의하고 켰을 때만 다음 일에 씁니다.</p>
 <ul><li>홈 제스처나 퍽 톡으로 시스템 런처가 열리면 알아채서 닫고 Aura 홈을 열며, 닫을 때 보던 앱으로 돌아갑니다.</li><li>Aura 홈의 단추를 누르면 최근 앱, 알림, 빠른 설정, 창 정리를 부릅니다.</li><li>자동 저장을 켠 경우 손으로 바꾼 창 크기를 기억합니다.</li></ul>
 <p>이를 위해 <b>열려 있는 창의 제목·앱 이름·크기</b>를 읽습니다. 창 제목, 화면의 글자, 입력 내용, 비밀번호는 저장하지 않습니다. 동의하지 않거나 언제든 안드로이드 접근성 설정에서 끌 수 있고, 꺼도 런처에서 앱을 여는 것은 그대로 됩니다.</p>
+<p>아우라처럼 설정 화면에 이 앱이 나오지 않는 기기에서는 사용자가 「동의하고 켜기」를 누르면 Shizuku 를 통해 켭니다. 이때 보안 설정 쓰기 권한(WRITE_SECURE_SETTINGS)도 받으며, 이 앱의 접근성 권한을 켜고 끄는 데만 씁니다. 앱 안의 「권한 끄기」로 언제든 끌 수 있습니다.</p>
 <h2>기기 안에만 남는 것</h2><p>홈 배열, 하단 줄, 설정, Aura 홈에서 앱을 연 횟수(「자주 쓴 순」에 사용), 저장한 창 크기는 앱 전용 저장공간에만 있고 클라우드 백업에서 빠집니다. 앱을 지우거나 「처음 상태로」를 누르면 지워집니다.</p>
 <p>런처 아이콘이 있는 설치 앱 목록을 읽어 화면에 보여 줍니다. 이 목록은 어디에도 보내지 않습니다.</p>
 <h2>아동</h2><p>만 13세 미만 아동을 대상으로 하지 않습니다.</p>
